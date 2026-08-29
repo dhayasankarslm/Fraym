@@ -8,7 +8,10 @@ import { _electron as electron, expect, test } from "@playwright/test";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "../..");
 const MAIN_JS = path.join(ROOT, "dist-electron/main.js");
-const TEST_VIDEO = path.join(__dirname, "../fixtures/sample.webm");
+// The Windows native compositor consumes the H.264 MP4 format produced by the
+// recorder. Keep the WebM fixture for decoder coverage, but use a recording-shaped
+// input for this end-to-end export check.
+const TEST_VIDEO = path.join(__dirname, "../fixtures/sample-h264.mp4");
 
 type ElectronApplication = Awaited<ReturnType<typeof electron.launch>>;
 
@@ -33,8 +36,10 @@ async function launchApp(userDataDir: string, tmpDir: string) {
 			TMPDIR: tmpDir,
 			TMP: tmpDir,
 			TEMP: tmpDir,
-			// Set HEADLESS=false to show windows while debugging.
-			HEADLESS: process.env["HEADLESS"] ?? "true",
+			// Windows Electron does not reliably paint these renderer windows when they
+			// are hidden, even though navigation commits. Keep Linux CI headless, but
+			// show windows on Windows so the real editor DOM can initialize.
+			HEADLESS: process.env["HEADLESS"] ?? (process.platform === "win32" ? "false" : "true"),
 			LANG: "en_US.UTF-8",
 			LC_ALL: "en_US.UTF-8",
 			LANGUAGE: "en_US",
@@ -78,7 +83,14 @@ async function exportFromLoadedVideo(format: "gif" | "mp4"): Promise<Buffer> {
 
 	try {
 		const hudWindow = await app.firstWindow({ timeout: 60_000 });
-		await hudWindow.waitForLoadState("domcontentloaded");
+		// Electron's DOMContentLoaded event and the HUD React tree are not reliable
+		// readiness signals in headless Windows runs. The preload API is available
+		// as soon as the window can service the IPC calls this test needs.
+		await hudWindow.waitForFunction(
+			() => typeof window.electronAPI?.setCurrentVideoPath === "function",
+			undefined,
+			{ timeout: 30_000 },
+		);
 
 		await app.evaluate(({ ipcMain }, targetPath: string) => {
 			ipcMain.removeHandler("pick-export-save-path");
@@ -116,10 +128,6 @@ async function exportFromLoadedVideo(format: "gif" | "mp4"): Promise<Buffer> {
 			predicate: (w) => w.url().includes("windowType=editor"),
 			timeout: 15_000,
 		});
-
-		// WebCodecs may not be registered in the renderer on first load.
-		await editorWindow.reload();
-		await editorWindow.waitForLoadState("domcontentloaded");
 
 		// Top bar: the Export control is disabled until the seeded recording has been
 		// imported into the project, so waiting for it to be enabled doubles as the

@@ -72,6 +72,11 @@ export default defineConfig({
 	},
 	build: {
 		target: "esnext",
+		// Chromium's file:// loader on Windows aborts Vite's modulepreload
+		// requests before the entry module executes. The entry module still
+		// resolves its chunks normally, so disable only the preload links for
+		// packaged Electron HTML.
+		modulePreload: false,
 		minify: "terser",
 		terserOptions: {
 			compress: {

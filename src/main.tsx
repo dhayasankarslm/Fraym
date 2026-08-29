@@ -6,6 +6,8 @@ import { clearStaleSourceCache } from "./lib/exporter/localSourceFile";
 import "./hooks/rendererConsoleForwarder";
 import "./index.css";
 
+Object.assign(window, { __openscreenRendererStarted: true });
+
 const windowType = new URLSearchParams(window.location.search).get("windowType") || "";
 
 // Reclaim multi-GB OPFS source copies left behind by a previous session (they

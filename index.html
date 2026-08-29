@@ -19,6 +19,18 @@
         }
       } catch {}
     </script>
+    <script>
+      // Some Windows Electron file:// sessions abort the external module entry
+      // before it executes. Retry that same generated entry via dynamic import;
+      // normal Vite loads set this marker first and do not run the fallback.
+      window.setTimeout(() => {
+        if (window.__openscreenRendererStarted) return;
+        const entry = document.querySelector('script[type="module"][src]');
+        if (entry instanceof HTMLScriptElement && entry.src) {
+          import(entry.src).catch((error) => console.error("Failed to start renderer:", error));
+        }
+      }, 250);
+    </script>
   </head>
   <body style="background:#09090b;margin:0">
     <div id="root"></div>

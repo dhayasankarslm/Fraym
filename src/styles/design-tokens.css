@@ -12,29 +12,29 @@
  * depending on import order. */
 :root:root {
 	/* canvas */
-	--bg: #f8fafc;
-	--bg-grad: radial-gradient(ellipse 1200px 800px at 50% -200px, #ffffff 0%, #f1f5f9 80%);
-	--surface: #ffffff;
-	--surface-1: #f1f5f9;
-	--surface-2: #e2e8f0;
-	--surface-3: #cbd5e1;
+	--bg: #f6f0ea;
+	--bg-grad: radial-gradient(ellipse 1200px 800px at 50% -200px, #fffaf5 0%, #eee4dc 80%);
+	--surface: #fffaf6;
+	--surface-1: #f3ebe4;
+	--surface-2: #e9ded5;
+	--surface-3: #dccdc2;
 	--surface-hi: #ffffff;
-	--surface-warm: #f1f5f9;
+	--surface-warm: #f0e1da;
 
 	/* lines */
-	--border: #e2e8f0;
-	--border-soft: #e6eaef;
-	--border-hi: #cbd5e1;
-	--border-dark: #0f172a;
+	--border: #e3d7cf;
+	--border-soft: #eee5df;
+	--border-hi: #cdbdb2;
+	--border-dark: #2a2224;
 
 	/* foreground */
-	--fg: #0f172a;
-	--fg-2: #334155;
-	--fg-emphasis: #020617;
-	--muted: #64748b;
-	--muted-soft: #94a3b8;
-	--meta: #7c8aa0;
-	--dim: #b6c2d1;
+	--fg: #282024;
+	--fg-2: #46383b;
+	--fg-emphasis: #1b1518;
+	--muted: #76666a;
+	--muted-soft: #a89798;
+	--meta: #968486;
+	--dim: #cbbcb6;
 
 	/* mint brand */
 	--brand: #10b981;

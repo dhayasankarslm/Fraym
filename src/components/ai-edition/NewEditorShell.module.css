@@ -548,6 +548,136 @@
 	height: 12px;
 }
 
+/* Shared redesign treatment for the AI column, preview card, and the warm
+   no-project welcome surface. The panel keeps the same DOM and actions. */
+.panel {
+	background: linear-gradient(180deg, #111316 0%, #0d0e11 100%);
+	color: #eee9e4;
+}
+.panelBody {
+	padding: 18px 18px;
+	scrollbar-color: #2b3037 transparent;
+}
+.chatStrip {
+	padding: 18px 18px 12px;
+	background: transparent;
+	border-bottom-color: rgba(255, 255, 255, 0.075);
+}
+.ctxPill {
+	padding: 5px 10px 5px 8px;
+	background: rgba(16, 185, 129, 0.14);
+	color: #73e8b3;
+	box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.16);
+}
+.chatHint,
+.msgAuthor {
+	color: #858992;
+}
+.msgBubble {
+	padding: 13px 14px;
+	border-color: rgba(255, 255, 255, 0.085);
+	border-radius: 14px;
+	background: #191c20;
+	color: #ddd8d5;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.chatInput {
+	padding: 12px 18px 16px;
+	background: #101114;
+	border-top-color: rgba(255, 255, 255, 0.075);
+}
+.chatInput textarea {
+	min-height: 44px;
+	padding: 11px 13px;
+	border-color: rgba(255, 255, 255, 0.1);
+	border-radius: 14px;
+	background: #1a1d21;
+	color: #f3eee9;
+}
+.modelPicker {
+	background: #25292f;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.previewWrap {
+	padding: 12px;
+	box-sizing: border-box;
+}
+.previewFrame {
+	border-radius: 24px;
+	box-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.94), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.previewEmptyDrop {
+	border-radius: 28px;
+	background:
+		radial-gradient(circle at 16% 20%, rgba(255, 157, 132, 0.3), transparent 28%),
+		radial-gradient(circle at 82% 80%, rgba(225, 99, 145, 0.22), transparent 34%),
+		radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1.5px) 0 0 / 26px 26px,
+		#151116;
+}
+.previewEmptyInner {
+	width: min(620px, calc(100% - 64px));
+	max-width: 620px;
+	padding: 52px 52px 46px;
+	border-radius: 32px;
+	background:
+		linear-gradient(145deg, rgba(255, 215, 195, 0.95) 0%, rgba(175, 111, 116, 0.96) 52%, rgba(57, 39, 47, 0.98) 100%);
+	box-shadow: 0 42px 90px -32px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+.previewEmptyLogo {
+	width: 60px;
+	height: 60px;
+	border-radius: 18px;
+	padding: 12px;
+	background: rgba(43, 28, 32, 0.28);
+}
+.previewEmptyTitle {
+	font-size: clamp(1.55rem, 3vw, 2.1rem);
+	font-weight: 650;
+	letter-spacing: -0.045em;
+}
+.previewEmptyDescription {
+	max-width: 360px;
+	font-size: 0.95rem;
+}
+.previewEmptyActions {
+	max-width: 300px;
+	gap: 10px;
+}
+.previewEmptyPrimaryButton,
+.previewEmptySecondaryButton {
+	min-height: 48px;
+	font-size: 0.9rem;
+}
+
+@media (max-height: 820px) {
+	.previewEmptyInner {
+		padding: 24px 28px 22px;
+		gap: 9px;
+	}
+	.previewEmptyLogo {
+		width: 42px;
+		height: 42px;
+		padding: 8px;
+		border-radius: 14px;
+	}
+	.previewEmptyTitle {
+		font-size: 1.45rem;
+	}
+	.previewEmptyDescription {
+		font-size: 0.82rem;
+	}
+	.previewEmptyPrimaryButton,
+	.previewEmptySecondaryButton {
+		min-height: 40px;
+		padding-block: 8px;
+		font-size: 0.82rem;
+	}
+	.previewEmptyHint,
+	.previewEmptyDragHint {
+		font-size: 0.68rem;
+	}
+}
+
 /* ─── preview media failure (PreviewErrorCard) ──────────────────── */
 /* Overlays the stage instead of replacing it: the native compositor is still
    painting the last composed frame underneath, and leaving that frame visible is

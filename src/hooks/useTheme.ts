@@ -7,9 +7,12 @@ const STORAGE_KEY = "openscreen-theme";
 function readStoredTheme(): Theme {
 	try {
 		const raw = localStorage.getItem(STORAGE_KEY);
-		return raw === "dark" ? "dark" : "light";
+		// The editor's primary visual language is the dark technical workspace.
+		// Keep an explicit user preference authoritative, while making a fresh
+		// install open in the intended default rather than requiring a first click.
+		return raw === "light" ? "light" : "dark";
 	} catch {
-		return "light";
+		return "dark";
 	}
 }
 
